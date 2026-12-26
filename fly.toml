@@ -1,18 +1,22 @@
-# fly.toml app configuration file generated for oroute on 2026-03-20T09:12:34Z
+# fly.toml app configuration file generated for omniroute-bca8dq on 2026-12-26T17:19:11Z
 #
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'omniroute'
+app = 'omniroute-bca8dq'
 primary_region = 'sin'
 
 [build]
+[deploy]
+[env]
+  BIND = '0.0.0.0'
+  HOST = '0.0.0.0'
+  HOSTNAME = '0.0.0.0'
+  REQUIRE_API_KEY = 'true'
+  TZ = 'Asia/Shanghai'
 
 [processes]
   app = 'node run-standalone.mjs'
-
-[deploy]
-#  release_command = "node ./dbsetup.js"
 
 [[mounts]]
   source = 'data'
@@ -34,19 +38,3 @@ primary_region = 'sin'
   cpu_kind = 'shared'
   cpus = 1
   memory_mb = 1024
-
-[env]
-  TZ = "Asia/Shanghai"
-
-  # Bind to all interfaces for Fly runtime networking.
-  HOST = "0.0.0.0"
-  HOSTNAME = "0.0.0.0"
-  BIND = "0.0.0.0"
-
-  # #13679: a Fly deployment is reachable over the public internet by design
-  # (force_https + Fly's edge proxy in [http_service] above) — unlike the
-  # docker-compose path, there is no loopback-bind option here. Require an
-  # API key by default so a `fly deploy` from this manifest is never keyless
-  # AND world-reachable at once. This does not change the npm/CLI local-dev
-  # default; it is specific to this published Fly manifest.
-  REQUIRE_API_KEY = "true"
